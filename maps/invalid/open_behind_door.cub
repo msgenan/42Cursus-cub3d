@@ -1,0 +1,12 @@
+NO ./textures/wall/front.xpm
+SO ./textures/wall/front.xpm
+WE ./textures/wall/side.xpm
+EA ./textures/wall/side.xpm
+
+F 1,2,3
+C 4,5,6
+
+11111111
+1N0D0001
+11111001
+11111

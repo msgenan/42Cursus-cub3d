@@ -18,8 +18,8 @@ void	ft_initialize_config(t_config *config)
 	config->south_texture = NULL;
 	config->west_texture = NULL;
 	config->east_texture = NULL;
-	config->floor_color = 0;
-	config->ceiling_color = 0;
+	config->floor_color = COLOR_UNSET;
+	config->ceiling_color = COLOR_UNSET;
 	config->wspc = ft_str_whitespace();
 }
 
@@ -55,7 +55,7 @@ static int	ft_set_rgb_color(int *dst, char *line)
 	int		g;
 	int		b;
 
-	if (*dst != 0)
+	if (*dst != COLOR_UNSET)
 		return (ft_perror("Duplicate color definition"));
 	line += 1;
 	if (!ft_is_whitespace(*line))
@@ -66,7 +66,7 @@ static int	ft_set_rgb_color(int *dst, char *line)
 	if (!split)
 		return (ft_perror("Malloc fail in rgb"));
 	if (!split[0] || !split[1] || !split[2] || split[3])
-		return (ft_perror("Invalid RGB format"));
+		return (ft_free_grid(split), ft_perror("Invalid RGB format"));
 	if (ft_parse_color_value(split[0], &r)
 		|| ft_parse_color_value(split[1], &g)
 		|| ft_parse_color_value(split[2], &b))

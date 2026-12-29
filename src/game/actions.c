@@ -32,6 +32,7 @@ static void	ft_handle_special_keys(int keycode, t_data *data)
 			data->keys.l = 0;
 		else
 			data->keys.l = 1;
+		ft_mouse_lock(data);
 	}
 	else if (keycode == KEY_LEFT)
 		data->keys.left = 1;

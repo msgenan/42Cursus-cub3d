@@ -39,7 +39,8 @@ int	ft_check_config_complete(t_config *config)
 	if (!config->north_texture || !config->south_texture
 		|| !config->west_texture || !config->east_texture)
 		return (1);
-	if (!config->floor_color || !config->ceiling_color)
+	if (config->floor_color == COLOR_UNSET
+		|| config->ceiling_color == COLOR_UNSET)
 		return (1);
 	return (0);
 }

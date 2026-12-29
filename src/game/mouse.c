@@ -12,7 +12,7 @@
 
 #include "cub3d.h"
 
-static void	ft_mouse_lock(t_data *data)
+void	ft_mouse_lock(t_data *data)
 {
 	if (!data->keys.l)
 	{
@@ -47,6 +47,8 @@ int	ft_mouse_move(int x, int y, t_data *data)
 	double	rotation_speed;
 
 	(void)y;
+	if (data->keys.l)
+		return (0);
 	delta_x = x - SCREEN_WIDTH / 2;
 	if (delta_x == 0)
 		return (0);

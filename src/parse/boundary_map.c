@@ -28,10 +28,11 @@ static int	ft_boundary_condition(char **grid, int height, int index_x,
 	{
 		if (i == 0 || i == height - 1 || j == 0 || j == width - 1)
 			return (1);
-		if ((j > 0 && grid[i][j - 1] == ' ') || (j < width - 1 && grid[i][j
-				+ 1] == ' ') || (i > 0 && j < (int)ft_strlen(grid[i - 1])
-				&& grid[i - 1][j] == ' ') || (i < height - 1
-				&& j < (int)ft_strlen(grid[i + 1]) && grid[i + 1][j] == ' '))
+		if (j >= (int)ft_strlen(grid[i - 1])
+			|| j >= (int)ft_strlen(grid[i + 1]))
+			return (1);
+		if (grid[i][j - 1] == ' ' || grid[i][j + 1] == ' '
+			|| grid[i - 1][j] == ' ' || grid[i + 1][j] == ' ')
 			return (1);
 	}
 	return (0);

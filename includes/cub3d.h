@@ -43,6 +43,7 @@ double	ft_get_door_animation_state(t_data *data, int x, int y);
 
 // ======== Game Loop =========
 int		ft_game_loop(t_data *data);
+void	ft_mouse_lock(t_data *data);
 int		ft_key_press(int keycode, t_data *data);
 int		ft_key_release(int keycode, t_data *data);
 int		ft_mouse_move(int x, int y, t_data *data);
@@ -51,7 +52,6 @@ int		ft_mouse_move(int x, int y, t_data *data);
 int		ft_initialize_graphics(t_data *data);
 void	ft_put_pixel(t_data *data, int x, int y, int color);
 void	ft_draw_door_line(t_data *data, int x, int y, double door_state);
-int		ft_load_texture(t_data *data, char *path, int tex_index);
 int		ft_load_texture(t_data *data, char *path, int tex_index);
 
 // =========== Init ===========

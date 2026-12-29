@@ -66,6 +66,9 @@
 # define ERROR -1
 # define SUCCESS 0
 
+// ====== Config Values =======
+# define COLOR_UNSET -1
+
 // ===== Door Constants =======
 # define DOOR_OPEN 1.0
 # define DOOR_FRAMES 4

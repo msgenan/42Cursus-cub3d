@@ -34,17 +34,15 @@ int	main(int argc, char **argv)
 		return (ft_perror("argc is not enough!"));
 	if (ft_cub_extension(argv[1]))
 		return (ft_perror("File must have .cub extension"));
-	data = malloc(sizeof(t_data));
+	data = ft_calloc(1, sizeof(t_data));
 	if (!data)
 		return (ft_perror("Failed to allocate t_data"));
 	data->map_file = argv[1];
-	data->frame = 0;
-	data->coins_collected = 0;
-	ft_bzero(&data->keys, sizeof(t_keys));
 	if (ft_parse_map(data))
 		return (ft_clean_map(&data->map), free(data), 1);
 	if (ft_initialize_graphics(data))
-		return (ft_perror("Failed to initialize graphics"));
+		return (ft_clean_data(data), free(data),
+			ft_perror("Failed to initialize graphics"));
 	ft_initialize_sprites(data);
 	mlx_loop_hook(data->graphics.mlx, ft_game_loop, data);
 	mlx_hook(data->graphics.window, 2, 1L << 0, ft_key_press, data);
