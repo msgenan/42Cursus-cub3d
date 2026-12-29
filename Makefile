@@ -20,6 +20,12 @@ OBJDIR  = obj
 MLXDIR	= minilibx-linux
 LIBFTDIR = includes/libft
 
+# macOS has no X server: use the SDL3 version of the MiniLibX calls
+ifeq ($(shell uname -s),Darwin)
+MLXDIR	= macos
+MLXFLAGS	= -lmlx $(shell pkg-config --libs sdl3) -lm
+endif
+
 # GNL sources and objects
 GNL_DIR = includes/gnl
 GNL_SRC = $(GNL_DIR)/get_next_line.c \
